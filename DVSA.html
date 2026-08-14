@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Slot Swap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sign-blue: #0a3d62;
+    --sign-blue-dark: #072a45;
+    --plate-white: #ffffff;
+    --amber: #ffb81c;
+    --amber-dark: #c98600;
+    --tarmac: #23272b;
+    --tarmac-soft: #5b6570;
+    --hairline: #d7dde2;
+    --bg: #eef1f3;
+    --danger: #b3261e;
+    --ok-green: #1b6e3c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--tarmac);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--plate-white);
+    box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* --- Signature element: road sign header --- */
+  .sign {
+    background: var(--sign-blue);
+    background-image: linear-gradient(180deg, var(--sign-blue) 0%, var(--sign-blue-dark) 100%);
+    color: white;
+    padding: 28px 24px 22px;
+    border-bottom: 6px solid var(--amber);
+    position: relative;
+  }
+
+  .sign::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2px solid rgba(255,255,255,0.55);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--amber);
+    margin: 0 0 6px;
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .subline {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+
+  .subline strong { color: white; }
+
+  /* --- Junction diagram: your slot / their slot --- */
+  .junction {
+    padding: 22px 24px 4px;
+  }
+
+  .plates {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .plate {
+    flex: 1;
+    background: var(--plate-white);
+    border: 3px solid var(--sign-blue);
+    border-radius: 4px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+
+  .plate .label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sign-blue);
+    margin: 0 0 4px;
+  }
+
+  .plate .value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tarmac);
+    line-height: 1.3;
+  }
+
+  .swap-arrow {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--tarmac);
+  }
+
+  /* --- Details --- */
+  .details {
+    padding: 20px 24px 4px;
+  }
+
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 14px;
+  }
+
+  .fact-row:last-child { border-bottom: none; }
+
+  .fact-label {
+    color: var(--tarmac-soft);
+    font-weight: 500;
+    flex: 0 0 auto;
+  }
+
+  .fact-value {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* --- Comment --- */
+  .comment-block {
+    padding: 18px 24px 4px;
+  }
+
+  .comment-block label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tarmac-soft);
+    margin-bottom: 8px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 72px;
+    resize: vertical;
+    border: 1.5px solid var(--hairline);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--tarmac);
+  }
+
+  textarea:focus {
+    outline: 3px solid rgba(10,61,98,0.25);
+    outline-offset: 1px;
+    border-color: var(--sign-blue);
+  }
+
+  /* --- Actions --- */
+  .actions {
+    padding: 20px 24px 28px;
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  button {
+    flex: 1;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 14px 10px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--sign-blue);
+    outline-offset: 2px;
+  }
+
+  button:active { transform: scale(0.98); }
+
+  .btn-accept {
+    background: var(--amber);
+    color: var(--tarmac);
+  }
+
+  .btn-decline {
+    background: transparent;
+    color: var(--danger);
+    border: 2px solid var(--danger);
+  }
+
+  /* --- Confirmation screen --- */
+  .confirm {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 28px;
+  }
+
+  .confirm.show { display: flex; }
+  .wrap.confirmed .main-view { display: none; }
+
+  .confirm-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: white;
+    margin-bottom: 18px;
+  }
+
+  .confirm-badge.accepted { background: var(--ok-green); }
+  .confirm-badge.declined { background: var(--danger); }
+
+  .confirm h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
+
+  .confirm p {
+    font-size: 14px;
+    color: var(--tarmac-soft);
+    margin: 0 0 26px;
+    line-height: 1.5;
+  }
+
+  .btn-sms {
+    background: var(--sign-blue);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+  }
+
+  .footnote {
+    font-size: 11px;
+    color: var(--tarmac-soft);
+    margin-top: 22px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="wrap">
+
+  <div class="main-view">
+    <div class="sign">
+      <p class="eyebrow">DVSA &middot; Practical Test</p>
+      <h1>Slot Swap Request</h1>
+      <p class="subline"><strong id="candidateName">—</strong> would like to swap driving test slots with you.</p>
+    </div>
+
+    <div class="junction">
+      <div class="plates">
+        <div class="plate">
+          <p class="label">Your slot</p>
+          <p class="value" id="yourSlot">—</p>
+        </div>
+        <div class="swap-arrow">⇄</div>
+        <div class="plate">
+          <p class="label">Their slot</p>
+          <p class="value" id="theirSlot">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="details">
+      <div class="fact-row">
+        <span class="fact-label">Test type</span>
+        <span class="fact-value" id="testCategory">—</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-label">Test centre</span>
+        <span class="fact-value" id="testCentre">—</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-label">Reason for swap</span>
+        <span class="fact-value" id="reason">—</span>
+      </div>
+    </div>
+
+    <div class="comment-block">
+      <label for="comment">Add a comment (optional)</label>
+      <textarea id="comment" placeholder="e.g. Happy to swap, just confirm the time"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn-decline" id="declineBtn">Decline</button>
+      <button class="btn-accept" id="acceptBtn">Accept Swap</button>
+    </div>
+  </div>
+
+  <div class="confirm" id="confirmView">
+    <div class="confirm-badge" id="confirmBadge">✓</div>
+    <h2 id="confirmTitle">Swap accepted</h2>
+    <p id="confirmText">Let them know by text so they can rebook.</p>
+    <a href="#" class="btn-sms" id="smsLink">Reply to confirm</a>
+    <p class="footnote">Reminder: DVSA doesn't transfer slots automatically. Once you've both agreed, the original slot still needs to be cancelled so it becomes bookable again.</p>
+  </div>
+
+</div>
+
+<script>
+  // Read details from the URL so the same page can be reused for every swap request,
+  // e.g. index.html?name=Sam&yourSlot=...&theirSlot=...&centre=...&category=...&reason=...&phone=...
+  const params = new URLSearchParams(window.location.search);
+
+  const data = {
+    name: params.get('name') || 'Sam Carter',
+    yourSlot: params.get('yourSlot') || 'Tue 2 Sep, 9:20am',
+    theirSlot: params.get('theirSlot') || 'Fri 5 Sep, 1:40pm',
+    centre: params.get('centre') || 'Wood Green (London)',
+    category: params.get('category') || 'Car (Category B)',
+    reason: params.get('reason') || 'Clashes with a work shift',
+    phone: params.get('phone') || '+447000000000'
+  };
+
+  document.getElementById('candidateName').textContent = data.name;
+  document.getElementById('yourSlot').textContent = data.yourSlot;
+  document.getElementById('theirSlot').textContent = data.theirSlot;
+  document.getElementById('testCentre').textContent = data.centre;
+  document.getElementById('testCategory').textContent = data.category;
+  document.getElementById('reason').textContent = data.reason;
+
+  function respond(decision) {
+    const comment = document.getElementById('comment').value.trim();
+    document.getElementById('wrap').classList.add('confirmed');
+    const confirmView = document.getElementById('confirmView');
+    confirmView.classList.add('show');
+
+    const badge = document.getElementById('confirmBadge');
+    const title = document.getElementById('confirmTitle');
+    const text = document.getElementById('confirmText');
+    const smsLink = document.getElementById('smsLink');
+
+    let smsBody;
+    if (decision === 'accepted') {
+      badge.className = 'confirm-badge accepted';
+      badge.textContent = '✓';
+      title.textContent = 'Swap accepted';
+      text.textContent = 'Send a text to confirm, then both cancel/rebook your DVSA slots.';
+      smsBody = `Yes, happy to swap test slots with you (${data.yourSlot} <-> ${data.theirSlot}).` + (comment ? ` Note: ${comment}` : '');
+    } else {
+      badge.className = 'confirm-badge declined';
+      badge.textContent = '✕';
+      title.textContent = 'Swap declined';
+      text.textContent = 'Let them know so they can ask someone else.';
+      smsBody = `Sorry, I can't swap test slots with you this time.` + (comment ? ` Note: ${comment}` : '');
+    }
+
+    smsLink.href = `sms:${data.phone}?body=${encodeURIComponent(smsBody)}`;
+  }
+
+  document.getElementById('acceptBtn').addEventListener('click', () => respond('accepted'));
+  document.getElementById('declineBtn').addEventListener('click', () => respond('declined'));
+</script>
+
+</body>
+</html>
