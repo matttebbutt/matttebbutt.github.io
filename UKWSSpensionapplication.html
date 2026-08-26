@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b0c0c" />
+  <title>Apply for your State Pension – UKWSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=GDS+Transport:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── GOV.UK Design Tokens ── */
+    :root {
+      --black:       #0b0c0c;
+      --white:       #ffffff;
+      --blue:        #1d70b8;
+      --blue-dark:   #003078;
+      --yellow:      #ffdd00;
+      --green:       #00703c;
+      --green-dark:  #005a30;
+      --red:         #d4351c;
+      --grey-1:      #f3f2f1;
+      --grey-2:      #b1b4b6;
+      --grey-3:      #505a5f;
+      --grey-4:      #dee0e2;
+      --link:        #1d70b8;
+      --link-visited:#4c2c92;
+    }
+
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: "GDS Transport", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--black);
+      background: var(--white);
+      min-height: 100vh;
+    }
+
+    a { color: var(--link); }
+    a:visited { color: var(--link-visited); }
+    a:focus {
+      outline: 3px solid var(--yellow);
+      outline-offset: 0;
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    /* ── Cookie Banner ── */
+    .cookie-banner {
+      background: var(--grey-1);
+      border-bottom: 10px solid var(--blue);
+      padding: 20px 0;
+    }
+    .cookie-banner.hidden { display: none; }
+    .cookie-inner { max-width: 960px; margin: 0 auto; padding: 0 15px; }
+    .cookie-banner h2 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+    .cookie-banner p { font-size: 16px; margin-bottom: 15px; }
+    .cookie-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn-cookie-accept {
+      background: var(--green); color: var(--white); font-family: inherit;
+      font-weight: 700; font-size: 16px; border: 2px solid transparent;
+      padding: 8px 15px; cursor: pointer;
+    }
+    .btn-cookie-accept:hover { background: var(--green-dark); }
+    .btn-cookie-reject {
+      background: var(--white); color: var(--black); font-family: inherit;
+      font-weight: 700; font-size: 16px; border: 2px solid var(--black);
+      padding: 8px 15px; cursor: pointer;
+    }
+    .btn-cookie-reject:hover { background: var(--grey-4); }
+
+    /* ── Header ── */
+    .govuk-header {
+      background: var(--black);
+      border-bottom: 10px solid var(--blue);
+    }
+    .header-inner {
+      max-width: 960px; margin: 0 auto; padding: 0 15px;
+      display: flex; align-items: center; height: 60px;
+      justify-content: space-between;
+    }
+    .header-logo {
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .header-crown { fill: var(--white); height: 30px; width: auto; flex-shrink: 0; }
+    .header-name {
+      color: var(--white); font-size: 28px; font-weight: 700;
+      line-height: 1; letter-spacing: -0.5px;
+    }
+    @media (max-width: 400px) { .header-name { font-size: 22px; } }
+
+    /* ── Phase Banner ── */
+    .phase-banner {
+      background: var(--grey-1);
+      border-bottom: 1px solid var(--grey-4);
+      padding: 8px 0;
+    }
+    .phase-inner {
+      max-width: 960px; margin: 0 auto; padding: 0 15px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .phase-tag {
+      background: var(--blue); color: var(--white);
+      font-size: 14px; font-weight: 700; padding: 2px 8px;
+      letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0;
+    }
+    .phase-text { font-size: 14px; }
+    .progress-track {
+      margin-left: auto; flex-shrink: 0; width: 120px;
+      height: 4px; background: var(--grey-4);
+    }
+    @media (max-width: 480px) { .progress-track { width: 60px; } }
+    .progress-fill {
+      height: 4px; background: var(--green);
+      transition: width 0.4s ease; width: 0%;
+    }
+
+    /* ── Main ── */
+    .app-main {
+      max-width: 640px; margin: 0 auto;
+      padding: 24px 15px 80px;
+    }
+
+    /* ── Org bar ── */
+    .org-bar {
+      display: flex; align-items: flex-start; gap: 16px;
+      margin-bottom: 24px; padding-bottom: 20px;
+      border-bottom: 1px solid var(--grey-4);
+    }
+    .org-logo {
+      background: var(--green); color: var(--white);
+      font-weight: 700; font-size: 16px; line-height: 1.2;
+      padding: 10px 14px; min-width: 120px; text-align: center;
+      flex-shrink: 0;
+    }
+    .org-logo small { display: block; font-size: 12px; font-weight: 400; margin-top: 3px; }
+    .org-bar h1 { font-size: 22px; font-weight: 700; line-height: 1.25; }
+    .org-bar p { font-size: 13px; color: var(--grey-3); margin-top: 4px; }
+    @media (max-width: 480px) {
+      .org-bar { flex-direction: column; gap: 12px; }
+      .org-logo { min-width: unset; width: 100%; }
+    }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb { margin-bottom: 20px; }
+    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0; }
+    .breadcrumb li { font-size: 14px; }
+    .breadcrumb li + li::before { content: " › "; color: var(--grey-3); margin: 0 4px; }
+    .breadcrumb a { font-size: 14px; color: var(--link); }
+
+    /* ── Step tag ── */
+    .step-tag {
+      display: inline-block; background: var(--blue); color: var(--white);
+      font-size: 14px; font-weight: 700; padding: 2px 8px;
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* ── Headings ── */
+    h1.page-title { font-size: clamp(22px, 5vw, 28px); font-weight: 700; margin-bottom: 18px; line-height: 1.25; }
+    h2.section-head {
+      font-size: 19px; font-weight: 700; margin: 24px 0 14px;
+      padding-top: 5px; border-top: 1px solid var(--black);
+    }
+    h2.section-head:first-of-type { margin-top: 0; border-top: none; }
+    .govuk-body { font-size: 16px; margin-bottom: 14px; line-height: 1.6; }
+    .govuk-body-s { font-size: 14px; color: var(--grey-3); margin-bottom: 10px; }
+
+    /* ── Inset / Warning ── */
+    .inset {
+      border-left: 5px solid var(--grey-2);
+      padding: 14px 16px; margin: 18px 0; font-size: 16px;
+    }
+    .inset--blue  { border-left-color: var(--blue); background: #e8f1fb; }
+    .inset--green { border-left-color: var(--green); background: #e6f4ed; }
+    .inset--red   { border-left-color: var(--red); background: #fce9e6; }
+    .inset--yellow{ border-left-color: #f47738; background: #fff7e6; }
+
+    .warning-text {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin: 18px 0; font-size: 16px; font-weight: 700;
+    }
+    .warning-icon {
+      background: var(--black); color: var(--white); border-radius: 50%;
+      width: 30px; height: 30px; display: flex; align-items: center;
+      justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ── Bullet list ── */
+    .govuk-list { list-style: disc; padding-left: 20px; margin-bottom: 16px; }
+    .govuk-list li { font-size: 16px; margin-bottom: 5px; }
+
+    /* ── Form groups ── */
+    .form-group { margin-bottom: 20px; }
+    .form-group--error {
+      padding-left: 14px; border-left: 4px solid var(--red);
+    }
+    .form-label {
+      display: block; font-size: 16px; font-weight: 700;
+      margin-bottom: 5px; color: var(--black);
+    }
+    .form-hint { font-size: 14px; color: var(--grey-3); margin-bottom: 5px; }
+    .error-msg {
+      font-size: 14px; color: var(--red); font-weight: 700;
+      margin-bottom: 5px; display: none;
+    }
+    .form-group--error .error-msg { display: block; }
+
+    .govuk-input {
+      font-family: "GDS Transport", Arial, sans-serif;
+      font-size: 16px; height: 40px; padding: 0 10px;
+      border: 2px solid var(--black); width: 100%;
+      color: var(--black); background: var(--white);
+      border-radius: 0; -webkit-appearance: none; outline: none;
+    }
+    .govuk-input:focus {
+      outline: 3px solid var(--yellow); outline-offset: 0;
+      box-shadow: inset 0 0 0 2px var(--black);
+    }
+    .govuk-input--error { border-color: var(--red); }
+    .govuk-input--half { width: min(100%, 260px); }
+
+    /* Date input group */
+    .date-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .date-part { display: flex; flex-direction: column; gap: 4px; }
+    .date-part label { font-size: 14px; font-weight: 700; }
+    .date-part input { width: 72px; }
+    .date-part input.date-year { width: 96px; }
+
+    .govuk-select {
+      font-family: "GDS Transport", Arial, sans-serif;
+      font-size: 16px; height: 40px; padding: 0 36px 0 10px;
+      border: 2px solid var(--black); width: 100%;
+      color: var(--black); background: var(--white);
+      border-radius: 0; -webkit-appearance: none; outline: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M5 7l5 5 5-5z' fill='%230b0c0c'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 8px center;
+    }
+    .govuk-select:focus {
+      outline: 3px solid var(--yellow); outline-offset: 0;
+      box-shadow: inset 0 0 0 2px var(--black);
+    }
+
+    /* ── Radios ── */
+    .radios { display: flex; flex-direction: column; gap: 6px; }
+    .radio-item { display: flex; align-items: center; gap: 12px; }
+    .radio-input {
+      width: 40px; height: 40px; border: 2px solid var(--black);
+      border-radius: 50%; flex-shrink: 0; -webkit-appearance: none;
+      background: var(--white); cursor: pointer; outline: none;
+    }
+    .radio-input:checked {
+      background: radial-gradient(circle, var(--black) 42%, var(--white) 43%);
+    }
+    .radio-input:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .radio-label { font-size: 16px; cursor: pointer; }
+
+    /* ── Checkboxes ── */
+    .checkboxes { display: flex; flex-direction: column; gap: 6px; }
+    .checkbox-item { display: flex; align-items: flex-start; gap: 12px; }
+    .checkbox-input {
+      width: 40px; height: 40px; border: 2px solid var(--black);
+      flex-shrink: 0; -webkit-appearance: none;
+      background: var(--white); cursor: pointer; outline: none; margin-top: 0;
+    }
+    .checkbox-input:checked {
+      background: var(--black);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 20 L16 30 L34 10' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: cover;
+    }
+    .checkbox-input:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .checkbox-label { font-size: 16px; cursor: pointer; padding-top: 8px; }
+
+    /* ── Buttons ── */
+    .btn {
+      font-family: "GDS Transport", Arial, sans-serif;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      display: inline-block; text-align: center;
+      border-radius: 0; -webkit-appearance: none;
+      padding: 9px 22px 8px; border: 2px solid transparent;
+      text-decoration: none; line-height: 1.25;
+    }
+    .btn-primary {
+      background: var(--green); color: var(--white);
+      border-bottom: 4px solid var(--green-dark);
+      width: 100%; display: block; margin-bottom: 10px;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-primary:focus { outline: 3px solid var(--yellow); }
+    .btn-secondary {
+      background: var(--grey-1); color: var(--black);
+      border-bottom: 4px solid var(--grey-2);
+      width: 100%; display: block; margin-bottom: 10px;
+    }
+    .btn-secondary:hover { background: var(--grey-4); }
+    .btn-start { font-size: 22px; padding: 11px 22px 10px; }
+    .btn-inline { width: auto; display: inline-block; }
+
+    /* ── Back link ── */
+    .back-link {
+      font-size: 14px; color: var(--link); text-decoration: underline;
+      background: none; border: none; cursor: pointer; padding: 0;
+      margin-bottom: 20px; display: inline-block; font-family: inherit;
+    }
+    .back-link::before { content: "‹ "; }
+
+    /* ── Summary list ── */
+    .summary-list { border-top: 1px solid var(--grey-4); margin-bottom: 6px; }
+    .summary-row {
+      display: grid; grid-template-columns: 1fr 1.4fr auto;
+      gap: 8px; padding: 10px 0;
+      border-bottom: 1px solid var(--grey-4); align-items: start;
+    }
+    .summary-key { font-size: 15px; font-weight: 700; }
+    .summary-val { font-size: 15px; word-break: break-word; }
+    .summary-act a { font-size: 14px; color: var(--link); white-space: nowrap; }
+
+    /* ── Confirmation panel ── */
+    .conf-panel {
+      background: var(--green); color: var(--white);
+      padding: 28px 20px; text-align: center; margin-bottom: 28px;
+    }
+    .conf-panel h1 { font-size: clamp(24px,6vw,36px); font-weight: 700; margin-bottom: 12px; }
+    .conf-panel p { font-size: 18px; }
+    .conf-ref {
+      font-size: clamp(22px,5vw,28px); font-weight: 700;
+      margin-top: 8px; letter-spacing: 1px;
+    }
+
+    /* ── Next steps ── */
+    .next-steps { margin: 18px 0; }
+    .next-step {
+      display: flex; gap: 14px; padding: 14px 0;
+      border-bottom: 1px solid var(--grey-4);
+    }
+    .next-step:first-child { border-top: 1px solid var(--grey-4); }
+    .step-num {
+      background: var(--blue); color: var(--white);
+      font-weight: 700; font-size: 15px;
+      width: 30px; height: 30px; min-width: 30px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-content h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .step-content p { font-size: 14px; color: var(--grey-3); margin: 0; }
+
+    /* ── Loading ── */
+    .loading {
+      position: fixed; inset: 0; background: rgba(255,255,255,0.95);
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px; z-index: 999;
+    }
+    .spinner {
+      width: 46px; height: 46px; border: 4px solid var(--grey-4);
+      border-top-color: var(--blue); border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading p { font-size: 18px; font-weight: 700; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--grey-1); border-top: 1px solid var(--grey-4);
+      padding: 28px 0; margin-top: 40px;
+    }
+    .footer-inner { max-width: 960px; margin: 0 auto; padding: 0 15px; }
+    .footer-logo { font-size: 18px; font-weight: 700; display: block; margin-bottom: 14px; text-decoration: none; color: var(--black); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; }
+    .footer-links a { font-size: 14px; color: var(--link); }
+    .footer-ogl { font-size: 12px; color: var(--grey-3); }
+    .footer-ogl a { font-size: 12px; color: var(--link); }
+
+    /* ── Utility ── */
+    .hidden { display: none !important; }
+    hr.divider { border: none; border-top: 1px solid var(--grey-4); margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<!-- Cookie Banner -->
+<div id="cookieBanner" class="cookie-banner" role="region" aria-label="Cookie banner">
+  <div class="cookie-inner">
+    <h2>Cookies on UKWSS services</h2>
+    <p>We use some essential cookies to make this service work. We'd like to set additional cookies to understand how you use it and improve our services.</p>
+    <div class="cookie-btns">
+      <button class="btn-cookie-accept" onclick="document.getElementById('cookieBanner').classList.add('hidden')">Accept additional cookies</button>
+      <button class="btn-cookie-reject" onclick="document.getElementById('cookieBanner').classList.add('hidden')">Reject additional cookies</button>
+      <a href="#">View cookies</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="govuk-header" role="banner">
+  <div class="header-inner">
+    <a href="#" class="header-logo" aria-label="UK Work and Support Service">
+      <svg class="header-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 97" focusable="false" aria-hidden="true">
+        <path d="M25 30.2c3.5 1.5 7.7-.2 9.1-3.7 1.5-3.6-.2-7.8-3.9-9.2-3.6-1.4-7.6.3-9.1 3.9-1.4 3.5.3 7.5 3.9 9zM9 39.5c3.6 1.5 7.8-.2 9.2-3.7 1.5-3.6-.2-7.8-3.9-9.1-3.6-1.5-7.6.2-9.1 3.8-1.4 3.5.3 7.5 3.8 9zM4.4 57.2c3.5 1.5 7.7-.2 9.1-3.8 1.5-3.6-.2-7.7-3.9-9.1-3.5-1.5-7.6.3-9.1 3.8-1.4 3.5.3 7.6 3.9 9.1zm38.3-21.4c3.5 1.5 7.7-.2 9.1-3.8 1.5-3.6-.2-7.7-3.9-9.1-3.6-1.5-7.6.3-9.1 3.8-1.4 3.5.3 7.6 3.9 9.1zm64.4-5.6c-3.6 1.5-7.8-.2-9.1-3.7-1.5-3.6.2-7.8 3.8-9.2 3.6-1.4 7.7.3 9.2 3.9 1.3 3.5-.4 7.5-3.9 9zm15.9 9.3c-3.6 1.5-7.7-.2-9.1-3.7-1.5-3.6.2-7.8 3.7-9.1 3.6-1.5 7.7.2 9.2 3.8 1.5 3.5-.3 7.5-3.8 9zm4.7 17.7c-3.6 1.5-7.8-.2-9.2-3.8-1.5-3.6.2-7.7 3.9-9.1 3.6-1.5 7.7.3 9.2 3.8 1.3 3.5-.4 7.6-3.9 9.1zM89.3 35.8c-3.6 1.5-7.8-.2-9.2-3.8-1.4-3.6.2-7.7 3.9-9.1 3.6-1.5 7.7.3 9.2 3.8 1.4 3.6-.3 7.6-3.9 9.1zM69.7 17.7l8.9 4.7V9.3l-8.9 2.8c-.2-.3-.5-.6-.9-.9L72.4 0H59.6l3.5 11.2c-.3.3-.6.5-.9.9l-8.8-2.8v13.1l8.8-4.7c.3.3.6.7.9.9l-5 15.4v.1h-8.4l-3.7 23.1h32l-3.7-23.1h-8.4v-.1l-5.1-15.4c.4-.2.7-.6 1-.9zM66 92.8c16.9 0 32.8 1.1 47.1 3.2 4-16.9 8.9-26.7 14-33.5l-9.6-3.4c1 4.9 1.1 7.2 0 10.2-1.5-1.4-3-4.3-4.2-8.7L108.6 76c2.8-2 5-3.2 7.5-3.3-4.4 9.4-10 11.9-13.6 11.2-4.3-.8-6.3-4.6-5.6-7.9 1-4.7 5.7-5.9 8-.5 4.3-8.7-3-11.4-7.6-8.8 7.1-7.2 7.9-13.5 2.1-21.1-8 6.1-8.1 12.3-4.5 20.8-4.7-5.4-12.1-2.5-9.5 6.2 3.4-5.2 7.9-2 7.2 3.1-.6 4.3-6.4 7.8-13.5 7.2-10.3-.9-10.9-8-11.2-13.8 2.5-.5 7.1 1.8 11 7.3L80.2 60c-4.1 4.4-8 5.3-12.4 5.4-1.8-4.2-3.7-5.3-6.4-5.3-2.8 0-4.6 1.1-6.4 5.3-4.4-.1-8.3-1-12.4-5.4l-1.7 2.4c3.9-5.5 8.5-7.8 11-7.3-.3 5.8-.9 12.9-11.2 13.8-7.1.6-12.9-2.9-13.5-7.2-.7-5 3.8-8.3 7.2-3.1 2.6-8.7-4.8-11.6-9.5-6.2 3.6-8.5 3.5-14.7-4.5-20.8-5.8 7.6-5 13.9 2.1 21.1-4.6-2.6-11.9.1-7.6 8.8 2.3-5.4 7-4.2 8 .5.7 3.3-1.3 7.1-5.6 7.9-3.6.7-9.2-1.8-13.6-11.2 2.5.1 4.7 1.3 7.5 3.3l-4.7-15.4c-1.2 4.4-2.7 7.2-4.2 8.7-1.1-3-.9-5.3 0-10.2l-9.5 3.4c5 6.8 9.9 16.6 14 33.5 14.8-2.1 30.8-3.2 47.7-3.2z"/>
+      </svg>
+      <span class="header-name">UKWSS</span>
+    </a>
+  </div>
+</header>
+
+<!-- Phase Banner -->
+<div class="phase-banner">
+  <div class="phase-inner">
+    <span class="phase-tag">Beta</span>
+    <span class="phase-text">New service — <a href="#">give feedback</a></span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="loading" id="loadingOverlay">
+  <div class="spinner"></div>
+  <p>Submitting your application…</p>
+</div>
+
+<!-- App -->
+<main class="app-main" id="appMain" role="main"></main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">UKWSS</a>
+    <div class="footer-links">
+      <a href="#">Help</a>
+      <a href="#">Privacy</a>
+      <a href="#">Cookies</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Contact</a>
+      <a href="#">Terms</a>
+      <a href="#">Cymraeg</a>
+    </div>
+    <p class="footer-ogl">All content is available under the <a href="#">Open Government Licence v3.0</a>, except where otherwise stated</p>
+    <p class="footer-ogl" style="margin-top:5px">© UK Work &amp; Support Service</p>
+  </div>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+const STEPS = ['start','personal','contact','ni','pension_age','bank','review','confirmation'];
+
+const state = {
+  step: 'start',
+  history: [],
+  data: {}
+};
+
+function updateProgress() {
+  const idx = STEPS.indexOf(state.step);
+  const pct = idx <= 0 ? 0 : Math.round((idx / (STEPS.length - 1)) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function goTo(step, save) {
+  if (save !== false) state.history.push(state.step);
+  state.step = step;
+  updateProgress();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  if (state.history.length) goTo(state.history.pop(), false);
+}
+
+function render() {
+  const el = document.getElementById('appMain');
+  const map = {
+    start:        renderStart,
+    personal:     renderPersonal,
+    contact:      renderContact,
+    ni:           renderNI,
+    pension_age:  renderPensionAge,
+    bank:         renderBank,
+    review:       renderReview,
+    confirmation: renderConfirmation
+  };
+  el.innerHTML = map[state.step] ? map[state.step]() : '';
+  bindStep(state.step);
+}
+
+// ─────────────────────────────────────────────
+//  DEMO DATA — pre-loaded on init
+// ─────────────────────────────────────────────
+function loadDemo() {
+  state.data = {
+    title:            'Mr',
+    first_name:       'Robert',
+    last_name:        'Hargreaves',
+    dob_day:          '12',
+    dob_month:        '03',
+    dob_year:         '1958',
+    gender:           'Male',
+    phone:            '07700 900456',
+    email:            'robert.hargreaves@example.com',
+    address_1:        '14 Ferndale Road',
+    address_2:        '',
+    town:             'Leeds',
+    postcode:         'LS6 2QP',
+    ni_number:        'QQ 12 34 56 C',
+    ni_full_years:    'Yes',
+    reached_spa:      'Yes',
+    still_working:    'No',
+    deferring:        'No',
+    partner_pension:  'No',
+    account_name:     'Robert Hargreaves',
+    sort_code_1:      '12',
+    sort_code_2:      '34',
+    sort_code_3:      '56',
+    account_number:   '12345678'
+  };
+}
+
+// ─────────────────────────────────────────────
+//  HELPERS
+// ─────────────────────────────────────────────
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function setErr(fgId, show) {
+  const fg = document.getElementById(fgId);
+  if (fg) fg.classList.toggle('form-group--error', show);
+}
+
+function radios(containerId, options, key) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = options.map((o, i) => `
+    <div class="radio-item">
+      <input class="radio-input" type="radio" name="${containerId}" id="${containerId}_${i}" value="${o}"
+        ${state.data[key] === o ? 'checked' : ''}
+        onchange="state.data['${key}']=this.value" />
+      <label class="radio-label" for="${containerId}_${i}">${o}</label>
+    </div>`).join('');
+}
+
+function breadcrumb(page) {
+  return `<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Pensions</a></li>
+      <li><a href="#">State Pension</a></li>
+      <li>${page}</li>
+    </ol>
+  </nav>`;
+}
+
+function orgBar(title) {
+  return `<div class="org-bar">
+    <div class="org-logo" aria-hidden="true">UK Work &amp;<br>Support<small>Service</small></div>
+    <div><h1 class="page-title">${title}</h1><p class="govuk-body-s">UK Work &amp; Support Service (UKWSS)</p></div>
+  </div>`;
+}
+
+function stepTag(n, total) {
+  return `<span class="step-tag">Step ${n} of ${total}</span>`;
+}
+
+function summaryRow(label, value, step) {
+  if (!value && value !== 0) return '';
+  return `<div class="summary-row">
+    <span class="summary-key">${label}</span>
+    <span class="summary-val">${value}</span>
+    <span class="summary-act"><a href="#" onclick="event.preventDefault();goTo('${step}')">Change</a></span>
+  </div>`;
+}
+
+// ─────────────────────────────────────────────
+//  START
+// ─────────────────────────────────────────────
+function renderStart() {
+  return breadcrumb('Apply') + orgBar('Apply for your State Pension') + `
+  <p class="govuk-body">You can claim your State Pension when you reach <strong>State Pension age</strong>. UKWSS will not pay it automatically — you need to apply.</p>
+  <p class="govuk-body">The current full new State Pension is <strong>£221.20 per week</strong> (2025–26). How much you get depends on your National Insurance record.</p>
+  <div class="inset inset--blue">
+    <p style="margin:0"><strong>Before you start</strong> — have your National Insurance number, bank account details, and date of birth ready. This takes about 5 minutes.</p>
+  </div>
+  <h2 class="section-head">You can apply if you</h2>
+  <ul class="govuk-list">
+    <li>have reached State Pension age (currently 66 for men and women)</li>
+    <li>live in the UK, or abroad in certain countries</li>
+    <li>have at least 10 qualifying years of National Insurance contributions</li>
+  </ul>
+  <div class="inset inset--yellow">
+    <p style="margin:0;font-size:14px"><strong>Demo:</strong> This form is pre-filled with example data. You can edit any field or click through to submit as-is.</p>
+  </div>
+  <button class="btn btn-primary btn-start" onclick="goTo('personal')" style="margin-top:18px">Start application</button>`;
+}
+
+// ─────────────────────────────────────────────
+//  STEP 1 — PERSONAL DETAILS
+// ─────────────────────────────────────────────
+function renderPersonal() {
+  const d = state.data;
+  return breadcrumb('Personal details') + `
+  <button class="back-link" onclick="goBack()">Back</button>
+  ${stepTag(1, 5)}
+  <h1 class="page-title">Your personal details</h1>
+
+  <div class="form-group" id="fg_title">
+    <label class="form-label" for="f_title">Title</label>
+    <span class="error-msg">Select a title</span>
+    <select class="govuk-select" id="f_title" style="max-width:140px">
+      <option value="">Select…</option>
+      ${['Mr','Mrs','Miss','Ms','Dr','Mx','Reverend','Other'].map(t=>`<option value="${t}" ${d.title===t?'selected':''}>${t}</option>`).join('')}
+    </select>
+  </div>
+
+  <div class="form-group" id="fg_first_name">
+    <label class="form-label" for="f_first_name">First name</label>
+    <span class="error-msg">Enter your first name</span>
+    <input class="govuk-input govuk-input--half" type="text" id="f_first_name" value="${d.first_name||''}" autocomplete="given-name" />
+  </div>
+
+  <div class="form-group" id="fg_last_name">
+    <label class="form-label" for="f_last_name">Last name</label>
+    <span class="error-msg">Enter your last name</span>
+    <input class="govuk-input govuk-input--half" type="text" id="f_last_name" value="${d.last_name||''}" autocomplete="family-name" />
+  </div>
+
+  <div class="form-group" id="fg_dob">
+    <label class="form-label">Date of birth</label>
+    <div class="form-hint">For example, 12 3 1958</div>
+    <span class="error-msg">Enter your date of birth</span>
+    <div class="date-group">
+      <div class="date-part"><label for="f_dob_d">Day</label><input class="govuk-input" type="number" id="f_dob_d" value="${d.dob_day||''}" min="1" max="31" placeholder="DD" /></div>
+      <div class="date-part"><label for="f_dob_m">Month</label><input class="govuk-input" type="number" id="f_dob_m" value="${d.dob_month||''}" min="1" max="12" placeholder="MM" /></div>
+      <div class="date-part"><label for="f_dob_y">Year</label><input class="govuk-input date-year" type="number" id="f_dob_y" value="${d.dob_year||''}" min="1900" max="2010" placeholder="YYYY" /></div>
+    </div>
+  </div>
+
+  <div class="form-group" id="fg_gender">
+    <label class="form-label">Gender</label>
+    <span class="error-msg">Select your gender</span>
+    <div class="radios" id="r_gender"></div>
+  </div>
+
+  <button class="btn btn-primary" onclick="submitPersonal()">Continue</button>`;
+}
+
+function bindPersonal() {
+  radios('r_gender', ['Male','Female','Non-binary','Prefer not to say'], 'gender');
+}
+
+function submitPersonal() {
+  let ok = true;
+  [['f_title','fg_title'],['f_first_name','fg_first_name'],['f_last_name','fg_last_name']].forEach(([id,fg])=>{
+    const v = val(id); setErr(fg, !v); if (!v) ok = false;
+  });
+  const dobOk = val('f_dob_d') && val('f_dob_m') && val('f_dob_y');
+  setErr('fg_dob', !dobOk); if (!dobOk) ok = false;
+  if (!state.data.gender) { setErr('fg_gender', true); ok = false; }
+  if (!ok) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  Object.assign(state.data, {
+    title: val('f_title'), first_name: val('f_first_name'), last_name: val('f_last_name'),
+    dob_day: val('f_dob_d'), dob_month: val('f_dob_m'), dob_year: val('f_dob_y')
+  });
+  goTo('contact');
+}
+
+// ─────────────────────────────────────────────
+//  STEP 2 — CONTACT & ADDRESS
+// ─────────────────────────────────────────────
+function renderContact() {
+  const d = state.data;
+  return breadcrumb('Contact details') + `
+  <button class="back-link" onclick="goBack()">Back</button>
+  ${stepTag(2, 5)}
+  <h1 class="page-title">Your contact and address details</h1>
+
+  <div class="form-group" id="fg_phone">
+    <label class="form-label" for="f_phone">Phone number</label>
+    <div class="form-hint">We may contact you about your application</div>
+    <span class="error-msg">Enter your phone number</span>
+    <input class="govuk-input govuk-input--half" type="tel" id="f_phone" value="${d.phone||''}" autocomplete="tel" />
+  </div>
+
+  <div class="form-group" id="fg_email">
+    <label class="form-label" for="f_email">Email address</label>
+    <div class="form-hint">We'll send your confirmation here</div>
+    <span class="error-msg">Enter your email address</span>
+    <input class="govuk-input" type="email" id="f_email" value="${d.email||''}" autocomplete="email" />
+  </div>
+
+  <hr class="divider" />
+
+  <div class="form-group" id="fg_addr1">
+    <label class="form-label" for="f_addr1">Address line 1</label>
+    <div class="form-hint">Building and street</div>
+    <span class="error-msg">Enter the first line of your address</span>
+    <input class="govuk-input" type="text" id="f_addr1" value="${d.address_1||''}" autocomplete="address-line1" />
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="f_addr2">Address line 2 <span style="font-weight:400">(optional)</span></label>
+    <input class="govuk-input" type="text" id="f_addr2" value="${d.address_2||''}" autocomplete="address-line2" />
+  </div>
+
+  <div class="form-group" id="fg_town">
+    <label class="form-label" for="f_town">Town or city</label>
+    <span class="error-msg">Enter your town or city</span>
+    <input class="govuk-input govuk-input--half" type="text" id="f_town" value="${d.town||''}" autocomplete="address-level2" />
+  </div>
+
+  <div class="form-group" id="fg_postcode">
+    <label class="form-label" for="f_postcode">Postcode</label>
+    <span class="error-msg">Enter your postcode</span>
+    <input class="govuk-input" type="text" id="f_postcode" value="${d.postcode||''}" placeholder="SW1A 1AA" style="max-width:140px;text-transform:uppercase" autocomplete="postal-code" />
+  </div>
+
+  <button class="btn btn-primary" onclick="submitContact()">Continue</button>`;
+}
+
+function submitContact() {
+  let ok = true;
+  [['f_phone','fg_phone'],['f_email','fg_email'],['f_addr1','fg_addr1'],['f_town','fg_town'],['f_postcode','fg_postcode']].forEach(([id,fg])=>{
+    const v = val(id); setErr(fg, !v); if (!v) ok = false;
+  });
+  if (!ok) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  Object.assign(state.data, {
+    phone: val('f_phone'), email: val('f_email'),
+    address_1: val('f_addr1'), address_2: val('f_addr2'),
+    town: val('f_town'), postcode: val('f_postcode').toUpperCase()
+  });
+  goTo('ni');
+}
+
+// ─────────────────────────────────────────────
+//  STEP 3 — NI NUMBER
+// ─────────────────────────────────────────────
+function renderNI() {
+  const d = state.data;
+  return breadcrumb('National Insurance') + `
+  <button class="back-link" onclick="goBack()">Back</button>
+  ${stepTag(3, 5)}
+  <h1 class="page-title">Your National Insurance details</h1>
+
+  <p class="govuk-body">Your National Insurance number makes sure your contributions are correctly recorded. It's on your payslips, P60 and letters from HMRC.</p>
+
+  <div class="form-group" id="fg_ni">
+    <label class="form-label" for="f_ni">National Insurance number</label>
+    <div class="form-hint">It's in the format QQ 12 34 56 C</div>
+    <span class="error-msg">Enter your National Insurance number</span>
+    <input class="govuk-input" type="text" id="f_ni" value="${d.ni_number||''}" placeholder="QQ 12 34 56 C" style="max-width:220px;text-transform:uppercase" autocomplete="off" />
+  </div>
+
+  <div class="form-group" id="fg_ni_years">
+    <label class="form-label">Do you have at least 35 full qualifying years of National Insurance contributions?</label>
+    <div class="form-hint">You need at least 10 years to get any State Pension. 35 years gives you the full amount.</div>
+    <span class="error-msg">Please answer this question</span>
+    <div class="radios" id="r_ni_years"></div>
+  </div>
+
+  <div class="inset" style="margin-top:8px">
+    <p style="margin:0;font-size:14px">You can <a href="#">check your National Insurance record</a> on GOV.UK to see how many qualifying years you have.</p>
+  </div>
+
+  <button class="btn btn-primary" onclick="submitNI()">Continue</button>`;
+}
+
+function bindNI() {
+  radios('r_ni_years', ['Yes','No','Not sure'], 'ni_full_years');
+}
+
+function submitNI() {
+  let ok = true;
+  const niVal = val('f_ni'); setErr('fg_ni', !niVal); if (!niVal) ok = false;
+  if (!state.data.ni_full_years) { setErr('fg_ni_years', true); ok = false; }
+  if (!ok) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  state.data.ni_number = val('f_ni').toUpperCase();
+  goTo('pension_age');
+}
+
+// ─────────────────────────────────────────────
+//  STEP 4 — PENSION AGE & CIRCUMSTANCES
+// ─────────────────────────────────────────────
+function renderPensionAge() {
+  return breadcrumb('Pension circumstances') + `
+  <button class="back-link" onclick="goBack()">Back</button>
+  ${stepTag(4, 5)}
+  <h1 class="page-title">Your pension circumstances</h1>
+
+  <div class="form-group" id="fg_spa">
+    <label class="form-label">Have you reached State Pension age?</label>
+    <div class="form-hint">State Pension age is currently 66 for both men and women</div>
+    <span class="error-msg">Please answer this question</span>
+    <div class="radios" id="r_spa"></div>
+  </div>
+
+  <div class="form-group" id="fg_working">
+    <label class="form-label">Are you still working?</label>
+    <div class="form-hint">You can claim your State Pension while still in work</div>
+    <span class="error-msg">Please answer this question</span>
+    <div class="radios" id="r_working"></div>
+  </div>
+
+  <div class="form-group" id="fg_defer">
+    <label class="form-label">Do you want to defer (delay) your State Pension?</label>
+    <div class="form-hint">Deferring increases the weekly amount you eventually receive</div>
+    <span class="error-msg">Please answer this question</span>
+    <div class="radios" id="r_defer"></div>
+  </div>
+
+  <div class="form-group" id="fg_partner">
+    <label class="form-label">Does your partner or spouse receive a State Pension?</label>
+    <span class="error-msg">Please answer this question</span>
+    <div class="radios" id="r_partner"></div>
+  </div>
+
+  <button class="btn btn-primary" onclick="submitPensionAge()">Continue</button>`;
+}
+
+function bindPensionAge() {
+  radios('r_spa',     ['Yes','No'],        'reached_spa');
+  radios('r_working', ['Yes','No'],        'still_working');
+  radios('r_defer',   ['Yes','No'],        'deferring');
+  radios('r_partner', ['Yes','No','N/A'],  'partner_pension');
+}
+
+function submitPensionAge() {
+  let ok = true;
+  ['reached_spa','still_working','deferring','partner_pension'].forEach((key, i) => {
+    const fgs = ['fg_spa','fg_working','fg_defer','fg_partner'];
+    if (!state.data[key]) { setErr(fgs[i], true); ok = false; }
+    else setErr(fgs[i], false);
+  });
+  if (!ok) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  goTo('bank');
+}
+
+// ─────────────────────────────────────────────
+//  STEP 5 — BANK DETAILS
+// ─────────────────────────────────────────────
+function renderBank() {
+  const d = state.data;
+  return breadcrumb('Bank details') + `
+  <button class="back-link" onclick="goBack()">Back</button>
+  ${stepTag(5, 5)}
+  <h1 class="page-title">Your bank or building society details</h1>
+
+  <p class="govuk-body">Your State Pension will be paid directly into a UK bank or building society account, every 4 weeks.</p>
+
+  <div class="warning-text">
+    <span class="warning-icon" aria-hidden="true">!</span>
+    <span>UKWSS will never ask for your bank details by phone, text or email. Only enter them here.</span>
+  </div>
+
+  <div class="form-group" id="fg_acc_name">
+    <label class="form-label" for="f_acc_name">Name on the account</label>
+    <div class="form-hint">As it appears on your bank card or statement</div>
+    <span class="error-msg">Enter the name on the account</span>
+    <input class="govuk-input" type="text" id="f_acc_name" value="${d.account_name||''}" autocomplete="off" />
+  </div>
+
+  <div class="form-group" id="fg_sort">
+    <label class="form-label">Sort code</label>
+    <div class="form-hint">Must be 6 digits long — for example, 12 34 56</div>
+    <span class="error-msg">Enter a valid sort code</span>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input class="govuk-input" type="text" id="f_sc1" value="${d.sort_code_1||''}" maxlength="2" placeholder="12" style="width:60px;text-align:center" inputmode="numeric" />
+      <span aria-hidden="true">—</span>
+      <input class="govuk-input" type="text" id="f_sc2" value="${d.sort_code_2||''}" maxlength="2" placeholder="34" style="width:60px;text-align:center" inputmode="numeric" />
+      <span aria-hidden="true">—</span>
+      <input class="govuk-input" type="text" id="f_sc3" value="${d.sort_code_3||''}" maxlength="2" placeholder="56" style="width:60px;text-align:center" inputmode="numeric" />
+    </div>
+  </div>
+
+  <div class="form-group" id="fg_acc_num">
+    <label class="form-label" for="f_acc_num">Account number</label>
+    <div class="form-hint">Must be between 6 and 8 digits long</div>
+    <span class="error-msg">Enter a valid account number</span>
+    <input class="govuk-input" type="text" id="f_acc_num" value="${d.account_number||''}" maxlength="8" placeholder="12345678" style="max-width:200px" inputmode="numeric" />
+  </div>
+
+  <div class="inset" style="font-size:14px">
+    <p style="margin:0">If you do not have a UK bank account, you can apply to be paid by <a href="#">cheque or international payment</a>.</p>
+  </div>
+
+  <button class="btn btn-primary" onclick="submitBank()">Continue to review</button>`;
+}
+
+function bindBank() {
+  // Auto-tab between sort code fields
+  ['f_sc1','f_sc2'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', function() {
+      if (this.value.length === 2) {
+        const next = document.getElementById(['f_sc2','f_sc3'][i]);
+        if (next) next.focus();
+      }
+    });
+  });
+}
+
+function submitBank() {
+  let ok = true;
+  const accName = val('f_acc_name'); setErr('fg_acc_name', !accName); if (!accName) ok = false;
+  const sc1 = val('f_sc1'), sc2 = val('f_sc2'), sc3 = val('f_sc3');
+  const sortOk = sc1.length === 2 && sc2.length === 2 && sc3.length === 2;
+  setErr('fg_sort', !sortOk); if (!sortOk) ok = false;
+  const accNum = val('f_acc_num');
+  const accOk = accNum.length >= 6 && accNum.length <= 8;
+  setErr('fg_acc_num', !accOk); if (!accOk) ok = false;
+  if (!ok) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  Object.assign(state.data, {
+    account_name: accName,
+    sort_code_1: sc1, sort_code_2: sc2, sort_code_3: sc3,
+    account_number: accNum
+  });
+  goTo('review');
+}
+
+// ─────────────────────────────────────────────
+//  REVIEW
+// ─────────────────────────────────────────────
+function renderReview() {
+  const d = state.data;
+  const dob = [d.dob_day, d.dob_month, d.dob_year].filter(Boolean).join(' / ');
+  const sortCode = [d.sort_code_1, d.sort_code_2, d.sort_code_3].filter(Boolean).join('-');
+  const maskedAcc = d.account_number ? '••••' + d.account_number.slice(-4) : '';
+
+  return breadcrumb('Check your answers') + `
+  <button class="back-link" onclick="goBack()">Back</button>
+  <h1 class="page-title">Check your answers</h1>
+  <p class="govuk-body">Please review your information carefully before submitting.</p>
+
+  <h2 class="section-head">Personal details</h2>
+  <div class="summary-list">
+    ${summaryRow('Title', d.title, 'personal')}
+    ${summaryRow('Full name', [d.first_name, d.last_name].filter(Boolean).join(' '), 'personal')}
+    ${summaryRow('Date of birth', dob, 'personal')}
+    ${summaryRow('Gender', d.gender, 'personal')}
+  </div>
+
+  <h2 class="section-head">Contact and address</h2>
+  <div class="summary-list">
+    ${summaryRow('Phone', d.phone, 'contact')}
+    ${summaryRow('Email', d.email, 'contact')}
+    ${summaryRow('Address', [d.address_1, d.address_2, d.town, d.postcode].filter(Boolean).join(', '), 'contact')}
+  </div>
+
+  <h2 class="section-head">National Insurance</h2>
+  <div class="summary-list">
+    ${summaryRow('NI number', d.ni_number, 'ni')}
+    ${summaryRow('35 full qualifying years', d.ni_full_years, 'ni')}
+  </div>
+
+  <h2 class="section-head">Pension circumstances</h2>
+  <div class="summary-list">
+    ${summaryRow('Reached State Pension age', d.reached_spa, 'pension_age')}
+    ${summaryRow('Still working', d.still_working, 'pension_age')}
+    ${summaryRow('Deferring pension', d.deferring, 'pension_age')}
+    ${summaryRow('Partner receives State Pension', d.partner_pension, 'pension_age')}
+  </div>
+
+  <h2 class="section-head">Bank details</h2>
+  <div class="summary-list">
+    ${summaryRow('Account name', d.account_name, 'bank')}
+    ${summaryRow('Sort code', sortCode, 'bank')}
+    ${summaryRow('Account number', maskedAcc, 'bank')}
+  </div>
+
+  <div class="warning-text" style="margin-top:24px">
+    <span class="warning-icon" aria-hidden="true">!</span>
+    <span>By submitting this application you confirm all information is correct and complete. Providing false information is a criminal offence.</span>
+  </div>
+
+  <div class="form-group" id="fg_decl">
+    <div class="checkboxes">
+      <div class="checkbox-item">
+        <input class="checkbox-input" type="checkbox" id="decl_cb" />
+        <label class="checkbox-label" for="decl_cb">I confirm the above declaration and agree to inform UKWSS of any changes to my circumstances that may affect my State Pension.</label>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="submitApp()">Accept and send</button>`;
+}
+
+// ─────────────────────────────────────────────
+//  SUBMIT
+// ─────────────────────────────────────────────
+function submitApp() {
+  if (!document.getElementById('decl_cb').checked) {
+    setErr('fg_decl', true);
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  state.data.declaration   = true;
+  state.data.submitted_at  = new Date().toISOString();
+  state.data.reference     = 'UKWSS-SP-' + Math.random().toString(36).substr(2,8).toUpperCase();
+
+  document.getElementById('loadingOverlay').style.display = 'flex';
+  setTimeout(function() {
+    document.getElementById('loadingOverlay').style.display = 'none';
+    // ── Wire to Cognigy xApp SDK if present ──
+    if (typeof SDK !== 'undefined' && SDK.submit) { SDK.submit(state.data); }
+    goTo('confirmation');
+  }, 1800);
+}
+
+// ─────────────────────────────────────────────
+//  CONFIRMATION
+// ─────────────────────────────────────────────
+function renderConfirmation() {
+  const d = state.data;
+  return `
+  <div class="conf-panel">
+    <h1>Application received</h1>
+    <p>Your reference number</p>
+    <p class="conf-ref">${d.reference}</p>
+  </div>
+
+  <p class="govuk-body">We have sent a confirmation to <strong>${d.email}</strong>.</p>
+  <p class="govuk-body">A UKWSS Pension Service adviser will process your claim within <strong>5 weeks</strong>. You will receive a letter confirming your State Pension award.</p>
+
+  <h2 class="section-head">What happens next</h2>
+  <div class="next-steps">
+    <div class="next-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>We check your National Insurance record</h3>
+        <p>We verify your NI contributions to calculate your entitlement amount.</p>
+      </div>
+    </div>
+    <div class="next-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>You receive your award letter</h3>
+        <p>We'll write to you confirming how much you'll receive and when payments start.</p>
+      </div>
+    </div>
+    <div class="next-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>First payment</h3>
+        <p>Your State Pension is paid every 4 weeks directly into your bank account.</p>
+      </div>
+    </div>
+    <div class="next-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Report any changes</h3>
+        <p>Tell UKWSS if your address, bank details or circumstances change.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="inset inset--blue" style="margin-top:24px">
+    <p style="margin-bottom:8px"><strong>Pension Credit</strong></p>
+    <p style="margin-bottom:10px;font-size:15px">If your income is low, you may also be entitled to Pension Credit — an additional top-up payment. Over a third of people who are eligible don't claim it.</p>
+    <button class="btn btn-primary btn-inline" style="font-size:16px;padding:8px 18px" onclick="alert('Pension Credit application would open here.')">Check Pension Credit eligibility</button>
+  </div>
+
+  <button class="btn btn-secondary" style="margin-top:16px" onclick="window.scrollTo({top:0,behavior:'smooth'})">Return to top</button>`;
+}
+
+// ─────────────────────────────────────────────
+//  BIND EVENTS PER STEP
+// ─────────────────────────────────────────────
+function bindStep(step) {
+  if (step === 'personal')    bindPersonal();
+  if (step === 'ni')          bindNI();
+  if (step === 'pension_age') bindPensionAge();
+  if (step === 'bank')        bindBank();
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+loadDemo();
+goTo('start', false);
+</script>
+</body>
+</html>
