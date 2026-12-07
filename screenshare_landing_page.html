@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Screen sharing session | NiCE CXone</title>
+<style>
+  :root{--navy:#0b1b3f;--blue:#0a3cff;--ink:#1b2437;--muted:#5a6479;--line:#d9deea;--bg:#f5f7fb}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;display:flex;flex-direction:column;font:16px/1.6 "Segoe UI","Be Vietnam Pro",Aptos,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--navy);color:#fff}
+  .bar{max-width:1040px;margin:0 auto;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:1.25rem}
+  .brand span{color:#7fa0ff}
+  .tag{font-size:.8rem;border:1px solid #7fa0ff;color:#cfdcff;border-radius:999px;padding:.15rem .7rem}
+
+  .hero{flex:1;display:flex;align-items:center;background:linear-gradient(135deg,#0b1b3f 0%,#0a3cff 130%);color:#fff;padding:3rem 1.25rem}
+  .wrap{max-width:1040px;width:100%;margin:0 auto}
+  h1{margin:0 0 1rem;font-size:clamp(2rem,5vw,3.2rem);line-height:1.15}
+  .hero p{margin:0;max-width:40rem;font-size:1.2rem;color:#e3e9ff}
+  .status{display:inline-flex;align-items:center;gap:.6rem;margin-top:2rem;background:rgba(255,255,255,.12);padding:.6rem 1.1rem;border-radius:8px}
+  .dot{width:.75rem;height:.75rem;border-radius:50%;background:#4cd98f;animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,217,143,.7)}70%{box-shadow:0 0 0 10px rgba(76,217,143,0)}100%{box-shadow:0 0 0 0 rgba(76,217,143,0)}}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+
+  footer{background:#fff;border-top:1px solid var(--line);padding:1.25rem;text-align:center;color:var(--muted);font-size:.88rem}
+  footer p{margin:.2rem 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">NiCE <span>CXone</span></div>
+    <span class="tag">Demonstration</span>
+  </div>
+</header>
+
+<main class="hero">
+  <div class="wrap">
+    <h1>Welcome to your screen sharing session</h1>
+    <p>Thank you for joining.</p>
+    <div class="status" role="status"><span class="dot" aria-hidden="true"></span> Session active: please stay on this page</div>
+  </div>
+</main>
+
+<footer>
+  <p>Demonstration prepared for HM Land Registry by NiCE.</p>
+  <p>This is not an official HM Land Registry or GOV.UK page.</p>
+</footer>
+</body>
+</html>
